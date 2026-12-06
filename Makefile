@@ -66,7 +66,7 @@ verilator_prof: gen_sv
 	gprof ./$(SIM)/obj_dir/tb_top gmon.out > gprof.log
 	verilator_profcfunc gprof.log > profcfunc.log
 
-all: gen_sv synth impl flash
+all: gen_sv synth impl flash_persistent
 
 clean:
 	$(veryl) clean

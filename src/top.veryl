@@ -1,5 +1,5 @@
 module top #(
-    param PATTERN: string = "DVD", // One of, FRANCE, SQUARE, SQUARE_MV, DVD
+    param PATTERN: string = "FRANCE", // One of, FRANCE, SQUARE, SQUARE_MV, DVD
 ) (
     CLK0     : input  clock   ,
     VGA_Red  : output logic<4>,
@@ -23,8 +23,8 @@ module top #(
     const V_B_PORCH     : u16   = 33;
     const H_TOTAL_PIXELS: u16   = H_PIXELS + H_PULSE + H_F_PORCH + H_B_PORCH;
     const V_TOTAL_PIXELS: u16   = V_PIXELS + V_PULSE + V_F_PORCH + V_B_PORCH;
-    const H_POL         : bbool = true;
-    const V_POL         : bbool = true;
+    const H_POL         : bbool = false;
+    const V_POL         : bbool = false;
 
     var sx: u16  ;
     var sy: u16  ;
@@ -124,7 +124,7 @@ module top #(
 
     inst pll: $sv::CC_PLL #(
         REF_CLK: 10     ,
-        OUT_CLK: "21.175"   ,
+        OUT_CLK: "21.2" ,
         PERF_MD: "SPEED",
     ) (
         CLK_REF            : CLK0               ,
